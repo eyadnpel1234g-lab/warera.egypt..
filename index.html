@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف مصر - WarEra</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cpath fill='%23ce1126' d='M0 0h900v200H0z'/%3E%3Cpath fill='%23fff' d='M0 200h900v200H0z'/%3E%3Cpath fill='%23000' d='M0 400h900v200H0z'/%3E%3Cg fill='%23c09300'%3E%3Cpath d='M450 250c-27.6 0-50 22.4-50 50s22.4 50 50 50 50-22.4 50-50-22.4-50-50-50zm0 75c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z'/%3E%3Cpath d='M420 290h60M450 260v60'/%3E%3C/g%3E%3C/svg%3E">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .flag-icon {
+            width: 60px;
+            height: 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        /* Page Container */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #e94560;
+        }
+
+        /* Cards Grid */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1) 0%, rgba(243, 156, 18, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #e94560;
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card img {
+            width: 100px;  /* حجم الصورة - يمكن تغييره (80px, 120px, 150px) */
+            height: 100px;
+            border-radius: 50%; /* شكل دائري */
+            object-fit: cover;
+            margin-bottom: 10px; /* المسافة بين الصورة والنص */
+            border: 3px solid rgba(233, 69, 96, 0.5);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #e94560;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-link:hover {
+            transform: scale(1.05);
+        }
+
+        /* Content Section */
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #e94560;
+            border-bottom: 2px solid rgba(233, 69, 96, 0.3);
+            padding-bottom: 1rem;
+        }
+
+        .content-section h3 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: #f39c12;
+        }
+
+        .content-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-section li {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.8rem 0;
+            padding-right: 2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .content-section li::before {
+            content: '◆';
+            position: absolute;
+            right: 0;
+            color: #e94560;
+        }
+
+        /* Image Container */
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-caption {
+            margin-top: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #e94560 0%, #f39c12 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-right: 60px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 11px;
+            width: 20px;
+            height: 20px;
+            background: #e94560;
+            border-radius: 50%;
+            border: 3px solid #1a1a2e;
+        }
+
+        .timeline-date {
+            color: #f39c12;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-right: 3px solid #e94560;
+        }
+
+        /* Subsections */
+        .subsections {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subsections.active {
+            display: block;
+        }
+
+        .subsection-link {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.7rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .subsection-link:hover {
+            background: rgba(233, 69, 96, 0.2);
+            color: #fff;
+            transform: translateX(-5px);
+        }
+
+        .toggle-subsections {
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid #e94560;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toggle-subsections:hover {
+            background: rgba(233, 69, 96, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid #e94560;
+        }
+
+        .profile-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.3) 0%, rgba(243, 156, 18, 0.3) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 3px solid #e94560;
+        }
+
+        .profile-info h3 {
+            color: #e94560;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-info p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(233, 69, 96, 0.3);
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        footer a {
+            color: #e94560;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #f39c12;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: rgba(26, 26, 46, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                position: relative;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .timeline::before {
+                right: 10px;
+            }
+
+            .timeline-item {
+                padding-right: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showPage('home')">
+                <img src="https://cdn.discordapp.com/icons/1441434769190817825/5ab1e9b99aebd0285df5450ba7a90b4b.webp?size=1024" class="flag-icon" alt="">
+                    </g>
+                </svg>
+                أرشيف مصر - WarEra
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')" data-page="home">الرئيسية</a></li>
+                <li><a href="#" onclick="showPage('presidency')" data-page="presidency">الرئاسة</a></li>
+                <li><a href="#" onclick="showPage('ministries')" data-page="ministries">الوزارات</a></li>
+                <li><a href="#" onclick="showPage('parliament')" data-page="parliament">البرلمان</a></li>
+                  <li><a href="#" onclick="showPage('court')" data-page="court">المحكمة الدستورية</a></li>
+                <li><a href="#" onclick="showPage('history')" data-page="history">التاريخ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <div class="page-container">
+            <section class="hero">
+                <h1>موقع أرشيف مصر WarEra</h1>
+                <p>مرحباً بك في البوابة الرسمية لجمهورية مصر داخل عالم WarEra — يتم توثيق كل الأحداث المهمة في تاريخ مصر وتسجيل مسيرة القيادات والمؤسسات الحكومية</p>
+                
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="🔍 ابحث عن حدث تاريخي، مسؤول، أو وزارة..." id="searchBar">
+                </div>
+            </section>
+
+            <section class="cards-container">
+                <!-- Card 1: History -->
+                <div class="card" data-search="تاريخ مصر احداث تاريخية">
+                    <div class="card-icon">📜</div>
+                    <h2>تاريخ مصر</h2>
+                    <p>استكشف التسلسل الزمني الكامل للأحداث التاريخية المهمة التي شكلت مسيرة جمهورية مصر في عالم WarEra</p>
+                    <a href="#" class="card-link" onclick="showPage('history')">عرض التاريخ الكامل</a>
+                </div>
+
+                <!-- Card 2: Presidency -->
+                <div class="card" data-search="رئاسة الرئيس نائب متحدث">
+                    <div class="card-icon">🎖️</div>
+                    <h2>رئاسة الجمهورية</h2>
+                    <p>تفاصيل حول الرئاسة المصرية، الرؤساء السابقين والحاليين، نواب الرئيس، والمتحدثين الرسميين</p>
+                    <button class="toggle-subsections" onclick="toggleSubsections('presidency-subs')">عرض التفاصيل ▼</button>
+                    
+                    <div class="subsections" id="presidency-subs">
+                        <a href="#" class="subsection-link" onclick="showPage('president')">← الرئيس</a>
+                        <a href="#" class="subsection-link" onclick="showPage('vice-president')">← نائب الرئيس</a>
+                        <a href="#" class="subsection-link" onclick="showPage('spokesman')">← المتحدث الرسمي</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Ministries -->
+                <div class="card" data-search="وزارات دفاع اقتصاد خارجية تعليم مخابرات">
+                    <div class="card-icon">🏢</div>
+                    <h2>الوزارات</h2>
+                    <p>تسلسل الوزارات المصرية ومهامها وتفاصيل الوزراء والإنجازات الرئيسية لكل وزارة</p>
+                    <button class="toggle-subsections" onclick="toggleSubsections('ministries-subs')">عرض الوزارات ▼</button>
+                    
+                    <div class="subsections" id="ministries-subs">
+                        <a href="#" class="subsection-link" onclick="showPage('defense')">← الدفاع</a>
+                        <a href="#" class="subsection-link" onclick="showPage('economy')">← الاقتصاد</a>
+                        <a href="#" class="subsection-link" onclick="showPage('foreign')">← الخارجية</a>
+                        <a href="#" class="subsection-link" onclick="showPage('education')">← التعليم</a>
+                        <a href="#" class="subsection-link" onclick="showPage('intelligence')">← المخابرات العامة</a>
+                    </div>
+                </div>
+
+          <!-- Card 4: المحكمة الدستورية -->
+          <div class="card" data-search="محكمة دستورية قضاء قانون">
+            <div class="card-icon">⚖️</div>
+            <h2>المحكمة الدستورية</h2>
+            <p>المحكمة الدستورية العليا - أعلى سلطة قضائية في جمهورية مصر</p>
+            <button class="toggle-subsections" onclick="toggleSubsections('court-subs')">عرض التفاصيل ▼</button>
+            
+            <div class="subsections" id="court-subs">
+                <a href="#" class="subsection-link" onclick="showPage('court-president')">← رئيس المحكمة</a>
+                <a href="#" class="subsection-link" onclick="showPage('court-vice')">← نائب رئيس المحكمة</a>
+            </div>
+        </div>
+
+        <!-- Card 5: Parliament -->
+        <div class="card" data-search="برلمان اعضاء قرارات">
+            <div class="card-icon">🔱</div>
+            <h2>البرلمان</h2>
+            <p>معلومات عن البرلمان المصري، أعضائه، آخر القرارات والأدوار التشريعية والرقابية</p>
+            <button class="toggle-subsections" onclick="toggleSubsections('parliament-subs')">عرض التفاصيل ▼</button>
+            
+            <div class="subsections" id="parliament-subs">
+                <a href="#" class="subsection-link" onclick="showPage('parliament-president')">← رئيس البرلمان</a>
+                <a href="#" class="subsection-link" onclick="showPage('parliament-members')">← الأعضاء</a>
+            </div>
+        </div>
+    </section>
+</div>
+</div>
+
+    <!-- HISTORY PAGE -->
+    <div id="history-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('home')">← العودة للرئيسية</a>
+            
+            <div class="content-section">
+                <h2>📜 تاريخ جمهورية مصر</h2>
+                <p>هنا يتم توثيق الأحداث التاريخية المهمة التي شكلت مسيرة جمهورية مصر في عالم WarEra</p>
+                
+                <h3 style="color: #f39c12; font-size: 2rem; margin: 2rem 0 1.5rem; border-bottom: 2px solid rgba(243, 156, 18, 0.3); padding-bottom: 0.5rem;">أولاً: عصر الوصاية والاستقلال</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">المرحلة الأولى: حقبة ما قبل الاستقلال</div>
+                        <div class="timeline-content">
+                            <h3>السجل التأسيسي لمصر في عصر الوصاية الرومانية</h3>
+                            <p>في البدايات الأولى لعالم WarEra، لم تكن مصر كيانًا مستقلًا، بل وُجدت كأرض خاضعة لنفوذ الدولة الرومانية، حيث أُديرت في البداية كنطاق بروكسي تابع لها، قبل أن تُضم لاحقًا بشكل مباشر إلى الأراضي الرومانية، دون وجود تمثيل مصري حقيقي داخل مؤسسات الحكم.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date"> البداية خارج الوطن</div>
+                        <div class="timeline-content">
+                            <h3>البدايات خارج الوطن - يوسف أفندي</h3>
+                            <p>يُسجَّل في التاريخ أن <strong>يوسف أفندي</strong> كان أول لاعب مصري يظهر في عالم WarEra. انطلق يوسف في رحلة سياسية عالمية، كانت محطتها الأولى روسيا، حيث شغل منصب نائب رئيس، ثم انتقل إلى المملكة العربية السعودية وتولى فيها المنصب ذاته، قبل أن يُنتخب لاحقًا رئيسًا لفترتين متتاليتين.</p>
+                            <p>وبعد ذلك، واصل رحلته شرقًا إلى كوريا، حيث حكم لفترة رئاسية واحدة، مكتسبًا خبرة سياسية واسعة جعلته من أبرز الأسماء المصرية في اللعبة.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">ولادة الوجود المصري داخل مصر</div>
+                        <div class="timeline-content">
+                            <h3>ولادة الوجود المصري داخل مصر - موستور</h3>
+                            <p>أما <strong>موستور</strong>، فيُعد أول مصري يستقر داخل أرض مصر نفسها، وثاني مصري يدخل عالم WarEra عمومًا.</p>
+                            <p>دخل موستور مصر في وقتٍ كانت فيه الأرض شبه خالية من أي تمثيل مصري، وبدأ البحث عن أبناء وطنه، إلى أن التقى بـ يوسف أفندي، لتكون تلك اللحظة بداية التجمع المصري الحقيقي، وعودتهم معًا إلى مصر.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">تاسيس نظام الحكم</div>
+                        <div class="timeline-content">
+                            <h3>تأسيس الحكم المصري</h3>
+                            <p>أصرّ <strong>يوسف أفندي</strong> في تلك المرحلة على أن يتولى <strong>موستور</strong> قيادة الدولة، إلا أن موستور تنازل عن المنصب الرئاسي، مكتفيًا بدور نائب الرئيس، في خطوة هدفت إلى توحيد الصف لا الصراع على السلطة.</p>
+                            <p>في المقابل، تولّى <strong>حورس</strong> و<strong>أسر</strong> الحقائب الوزارية، إضافة إلى شَغل مقاعد داخل البرلمان، لتتشكل بذلك أول نواة لحكم مصري منظم داخل البلاد.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">فشل مساعي التحرر السلمي</div>
+                        <div class="timeline-content">
+                            <h3>فشل مساعي التحرير السلمي</h3>
+                            <p>شهدت تلك الفترة محاولة تفاوض رسمية مع رومانيا لتحرير الأرض المصرية، استنادًا إلى حُجة أن المصريين هم السكان الأصليون.</p>
+                            <p>إلا أن الجانب الروماني تجاهل المطالب، وطرح حلًا شكليًا تمثل في منح المصريين إقليم الوادي الجديد فقط، وهو ما قوبل بالرفض، لتنتهي المفاوضات بالفشل دون أي تقدم حقيقي نحو الاستقلال.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">احداث جانبية</div>
+                        <div class="timeline-content">
+                            <h3>حادثة حورس وقرار حماية الدولة</h3>
+                            <p>خلال تلك الحقبة، كان <strong>حورس</strong> يعمل كـ Bug Hunter، واكتشف ثغرة تقنية تُمكّنه من تحقيق أرباح مالية كبيرة داخل اللعبة.</p>
+                            <p>ورغم ذلك، وبإدراكٍ لخطورة الموقف على مستقبل مصر، قرر مغادرة البلاد إلى السعودية فورًا بعد اكتشاف الثغرة رسميًا من إدارة اللعبة، وذلك لحماية مصر من أي عقوبات أو حظر محتمل، في موقف يُسجَّل له كقرار تضحية لصالح الدولة.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">المرحلة الحالية</div>
+                        <div class="timeline-content">
+                            <h3>🎉 بداية عصر الدولة المصرية</h3>
+                            <p>بعد هذه المحطات التاريخية المهمة، دخلت مصر في عصر جديد من الاستقلال والحكم المصري الحقيقي، حيث تم تأسيس المؤسسات الوطنية وبناء الدولة على أسس قوية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-container" style="margin-top: 3rem;">
+                    <div style="background: linear-gradient(135deg, rgba(206, 17, 38, 0.2) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(0, 0, 0, 0.2) 100%); padding: 4rem; border-radius: 15px; text-align: center; border: 2px solid rgba(233, 69, 96, 0.3);">
+                        <svg style="width: 200px; height: auto; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+                            <path fill="#ce1126" d="M0 0h900v200H0z"/>
+                            <path fill="#fff" d="M0 200h900v200H0z"/>
+                            <path fill="#000" d="M0 400h900v200H0z"/>
+                            <g fill="#c09300">
+                                <path d="M450 250c-27.6 0-50 22.4-50 50s22.4 50 50 50 50-22.4 50-50-22.4-50-50-50zm0 75c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z"/>
+                                <path d="M420 290h60M450 260v60"/>
+                            </g>
+                        </svg>
+                        <p style="color: rgba(255,255,255,0.7); margin-top: 2rem; font-size: 1.2rem; font-style: italic;">"من النضال إلى الاستقلال - رحلة بناء الوطن"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESIDENCY PAGE -->
+    <div id="presidency-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('home')">← العودة للرئيسية</a>
+            
+            <div class="content-section">
+                <h2>🎖️ رئاسة الجمهورية</h2>
+                <p>معلومات شاملة حول رئاسة جمهورية مصر في عالم WarEra</p>
+                
+                <!-- Quick Links -->
+                <div class="cards-container" style="margin-top: 2rem;">
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h2>الرئيس</h2>
+                        <a href="#" class="card-link" onclick="showPage('president')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">👥</div>
+                        <h2>نائب الرئيس</h2>
+                        <a href="#" class="card-link" onclick="showPage('vice-president')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📢</div>
+                        <h2>المتحدث الرسمي</h2>
+                        <a href="#" class="card-link" onclick="showPage('spokesman')">عرض التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESIDENT PAGE -->
+    <div id="president-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('presidency')">← العودة للرئاسة</a>
+            
+            <div class="content-section">
+                <h2>رئيس الجمهورية</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/203532966234685440/21eb25e31cc0cdb073bb14033a42fd35.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>Mostor</h3>
+                        <p><strong>المنصب:</strong> رئيس جمهورية مصر</p>
+                        <p><strong>تاريخ التولي:</strong> [1/1/2026]</p>
+                        <p><strong>السيرة الذاتية:</strong> [أرئيس جمهورية مصر في عالم WarEra
+
+                            يُعد موستور أحد أعمدة التاريخ المصري في WarEra، وواحدًا من أوائل من حملوا عبء بناء الدولة من داخل أرضها. فهو أول مصري استقر في مصر نفسها، وثاني مصري يدخل عالم اللعبة، ومنذ لحظة وصوله ارتبط اسمه بمفهوم الصمود والعمل من الداخل لا من المنافي.
+                            
+                            تولّى موستور رئاسة جمهورية مصر لفترتين متتاليتين منذ 31 ديسمبر 2025، في مرحلة تُعد من أكثر المراحل حساسية في تاريخ الدولة، حيث واجهت البلاد تحديات سياسية وعسكرية واقتصادية متشابكة.
+                            
+                            الدور العسكري والتاريخ الحربي
+                            شارك الرئيس موستور في جميع سجلات الحروب التي خاضتها مصر، سواء على مستوى القيادة أو التخطيط أو المتابعة، ولم يغب اسمه عن أي مرحلة مصيرية مرّت بها القوات المسلحة. وقد عُرف عنه حرصه على توثيق الحروب والعمليات باعتبارها جزءًا من الذاكرة الوطنية للدولة.
+                            
+                            القيادة والاستمرارية
+                            تميّزت فترتا حكمه بالاستمرارية والاستقرار النسبي، وبالاعتماد على العمل الجماعي والمؤسساتي، لا الحكم الفردي. كما ارتبط اسمه بالحفاظ على تماسك الدولة في مراحل ما بعد الوصاية، وبترسيخ مفهوم الشرعية المبنية على الفعل لا اللقب.
+                            
+                            رؤية الحكم
+                            يرى موستور أن قوة مصر في WarEra لا تُقاس فقط بالانتصارات العسكرية، بل بقدرتها على:
+                            
+                            توحيد اللاعبين تحت هوية وطنية واحدة
+                            
+                            
+                            احترام تقمص الأدوار الواقعي
+                            
+                            
+                            بناء دولة قادرة على الصمود طويل الأمد
+                            
+                            
+                            
+                            الرئيس موستور
+                            رئيس الجمهورية – القائد الأعلى
+                            منذ 31/12/2025
+                            
+                            ]</p>
+                    </div>
+                </div>
+
+                <h3>الإنجازات الرئيسية</h3>
+                <ul>
+                    <li>[أكمال تحرير كامل البلاد 1]</li>
+                    <li>[تاسيس جيش وطني قوي  2]</li>
+                    <li>[النهضة بلاقتصاد والشؤون الداخلية 3]</li>
+                </ul>
+
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VICE PRESIDENT PAGE -->
+    <div id="vice-president-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('presidency')">← العودة للرئاسة</a>
+            
+            <div class="content-section">
+                <h2>نائب رئيس الجمهورية</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/1230224301072846934/8d524b31d7125a46c03eabd13c62aa5e.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3> yousef efendi
+                           </h3>
+                        <p><strong>المنصب:</strong> نائب رئيس الجمهورية</p>
+                        <p><strong>تاريخ التولي:</strong> 1/1/2026</p>
+                        <p><strong>السيرة الذاتية:</strong> يوسف أفندي
+                            المؤسس الأول وأول رئيس لجمهورية مصر في WarEra
+                            
+                            يُعد يوسف أفندي شخصية محورية في تاريخ مصر داخل عالم WarEra، وأحد أكثر القادة المصريين خبرة وتأثيرًا على مستوى اللعبة ككل. فهو أول مصري يدخل عالم WarEra، وصاحب المسيرة السياسية الأوسع بين جميع القادة المصريين.
+                            
+                            المسيرة الدولية والخبرة السياسية
+                            قبل أن يتولى الحكم في مصر، خاض يوسف أفندي تجربة سياسية طويلة خارج الوطن، حيث شغل منصب رئيس الدولة أكثر من 8 مرات في دول مختلفة، إضافة إلى مناصب سيادية أخرى، من أبرزها:
+                            
+                            نائب رئيس في روسيا
+                            
+                            
+                            نائب رئيس في المملكة العربية السعودية
+                            
+                            
+                            رئيس السعودية لفترتين
+                            
+                            
+                            رئيس كوريا لفترة واحدة
+                            
+                            
+                            هذه التجارب المتعددة أكسبته فهمًا عميقًا لأنظمة الحكم، وإدارة الأزمات، وبناء المؤسسات في بيئات سياسية مختلفة.
+                            
+                            التأسيس المصري
+                            يُسجَّل ليوسف أفندي أنه أول رئيس لمصر في WarEra، والمؤسس الحقيقي للدولة والنظام السياسي فيها. فقد كان صاحب الدور الأساسي في:
+                            
+                            وضع الهيكل الأول للحكم
+                            
+                            
+                            تأسيس مبدأ المؤسسات بدل الحكم الفردي
+                            
+                            
+                            تنظيم العلاقة بين الرئاسة، الحكومة، والبرلمان
+                            
+                            
+                            رسم الإطار العام للحياة السياسية المصرية داخل اللعبة
+                            
+                            
+                            الديمقراطية كمنهج حكم
+                            من أبرز ما ميّز فترة حكمه أنه سمح وأصر على قيام ديمقراطية حقيقية، تقوم على:
+                            
+                            انتخابات فعلية
+                            
+                            
+                            تداول سلمي للمناصب
+                            
+                            
+                            تمكين البرلمان والوزارات من أدوار حقيقية
+                            
+                            
+                            إتاحة الفرصة للاعبين للمشاركة السياسية دون إقصاء
+                            
+                            
+                            وقد شكّل هذا التوجه سابقة في تاريخ مصر داخل WarEra، ورسّخ ثقافة سياسية استمرت بعد خروجه من الحكم.
+                            
+                            الإرث التاريخي
+                            لا يُنظر إلى يوسف أفندي كرئيس سابق فحسب، بل كـ حجر الأساس الذي بُنيت عليه الدولة المصرية الحديثة داخل اللعبة. وما زال النظام الذي أسسه يشكّل العمود الفقري للحكم حتى اليوم.
+                            
+                            
+                            يوسف أفندي
+                              -  المؤسس الأول – أول رئيس للجمهورية
+                            مهندس النظام والديمقراطية المصرية WarEra</p>
+                    </div>
+                </div>
+
+                <h3>المهام والمسؤوليات</h3>
+                <ul>
+                    <li>1- ادارة الشئون الداخلية</li>
+                    <li>2- الاشراف الكامل في حالة غياب الرئيس </li>
+                    <li>3- رئاسة المجلس العسكري</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPOKESMAN PAGE -->
+    <div id="spokesman-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('presidency')">← العودة للرئاسة</a>
+            
+            <div class="content-section">
+                <h2>المتحدث الرسمي للرئاسة</h2>
+                
+                <div class="profile-card">
+                    <div class="profile-placeholder">📢</div>
+                    <div class="profile-info">
+                        <h3>شاغر</h3>
+                        <p><strong>المنصب:</strong> المتحدث الرسمي باسم رئاسة الجمهورية</p>
+                        <p><strong>تاريخ التولي:</strong> ش</p>
+                        <p><strong>السيرة الذاتية:</strong> ش</p>
+                    </div>
+                </div>
+
+                <h3>آخر التصريحات</h3>
+                <ul>
+                    <li>التاكيد على امن وسلامة البلاد</li>
+                    <li>[أضف تصريح 2]</li>
+                    <li>[ 3]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINISTRIES PAGE -->
+    <div id="ministries-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('home')">← العودة للرئيسية</a>
+            
+            <div class="content-section">
+                <h2>🏢 الوزارات المصرية</h2>
+                <p>تسلسل الوزارات ومهامها وتفاصيل الوزراء</p>
+                
+                <div class="cards-container" style="margin-top: 2rem;">
+                    <div class="card">
+                        <div class="card-icon">🛡️</div>
+                        <h2>وزارة الدفاع</h2>
+                        <a href="#" class="card-link" onclick="showPage('defense')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💰</div>
+                        <h2>وزارة الاقتصاد</h2>
+                        <a href="#" class="card-link" onclick="showPage('economy')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🌍</div>
+                        <h2>وزارة الخارجية</h2>
+                        <a href="#" class="card-link" onclick="showPage('foreign')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h2>وزارة التعليم</h2>
+                        <a href="#" class="card-link" onclick="showPage('education')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔒</div>
+                        <h2>المخابرات العامة</h2>
+                        <a href="#" class="card-link" onclick="showPage('intelligence')">عرض التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEFENSE MINISTRY PAGE -->
+    <div id="defense-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('ministries')">← العودة للوزارات</a>
+            
+            <div class="content-section">
+                <h2>🛡️ وزارة الدفاع</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/630356240836329493/2341feab090ac43931e1b55593d51683.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>Kareem Atta
+                        </h3>
+                        <p><strong>المنصب:</strong> وزير الدفاع</p>
+                        <p><strong>تاريخ التولي:</strong> 20/1/2026</p>
+                    </div>
+                </div>
+
+                <h3>مهام الوزارة</h3>
+                <ul>
+                    <li>الحفاظ على الأمن القومي والدفاع عن حدود الدولة</li>
+                    <li>إدارة القوات المسلحة وتطويرها</li>
+                    <li>تعين قيادات الكتائب </li>
+                </ul>
+
+                <h3>الإنجازات</h3>
+                <p>اعداد مجلس عسكري منظم</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ECONOMY MINISTRY PAGE -->
+    <div id="economy-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('ministries')">← العودة للوزارات</a>
+            
+            <div class="content-section">
+                <h2>💰 وزارة الاقتصاد</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/186469378848587777/bd0000649a56a3289294f13a7a2f41a8.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>CRATOS</h3>
+                        <p><strong>المنصب:</strong> وزير الاقتصاد</p>
+                        <p><strong>تاريخ التولي:</strong> 1/1/2026</p>
+                    </div>
+                </div>
+
+                <h3>مهام الوزارة</h3>
+                <ul>
+                    <li>وضع السياسات الاقتصادية للدولة</li>
+                    <li>تطوير الاستثمار والتجارة</li>
+                    <li>الاشراف على الضرائب والقطاع الحكومي</li>
+                </ul>
+
+                <h3>الإنجازات</h3>
+                <p>عقلية اقتصادية بامتياز ونجاح باهر في ادارة الاقتصاد اوقات الحروب والازمات</p>
+                <p>زيادة في ميزانية البلاد قدرها 300% منذ توليه المنصب</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOREIGN MINISTRY PAGE -->
+    <div id="foreign-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('ministries')">← العودة للوزارات</a>
+            
+            <div class="content-section">
+                <h2>🌍 وزارة الخارجية</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/715042298395623454/73130160961f50f6916f187b24a9e21a.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>Aser_Elsawaf
+                        </h3>
+                        <p><strong>المنصب:</strong> وزير الخارجية</p>
+                        <p><strong>تاريخ التولي:</strong> 1/1/2026</p>
+                    </div>
+                </div>
+
+                <h3>مهام الوزارة</h3>
+                <ul>
+                    <li>إدارة العلاقات الخارجية لمصر</li>
+                    <li>تمثيل مصر في المحافل الدولية</li>
+                    <li>الاشراف على السفارات والقنصليات والمصادقة على الاتفقايات</li>
+                </ul>
+
+                <h3>الاتفاقيات والمعاهدات</h3>
+                <p>اتفاقية الانضمام لاتحاد الاسيوي 2026</p>
+                <p>اتفاقية تحالف مع دولة تركيا</p>
+                <p>اتفاقية تحالف مع دولة العراق وفلسطين </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDUCATION MINISTRY PAGE -->
+    <div id="education-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('ministries')">← العودة للوزارات</a>
+            
+            <div class="content-section">
+                <h2>📚 وزارة التعليم</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/848804088065687623/4a6bc49eef34505963e32197f1ce66f3.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>abo_amer</h3>
+                        <p><strong>المنصب:</strong> وزير التعليم</p>
+                        <p><strong>تاريخ التولي:</strong> 2/2/2026</p>
+                    </div>
+                </div>
+
+                <h3>مهام الوزارة</h3>
+                <ul>
+                    <li>تطوير المنظومة </li>
+                    <li>تعليم المبتدئين الجدد كل ما يلزم من اقتصاد.حروب.اوضاسياسية.</li>
+                    <li>تسهيل العبة على كل شخص ينضم </li>
+                </ul>
+
+                <h3>الإنجازات والمشاريع</h3>
+                <p>عمل قناة يوتيوب متخصص في التعليم </p>
+                <p>عمل مشروع تطويري لنظام التعليم وافق عليه الكونجرس السابق في 6/2/2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTELLIGENCE PAGE -->
+    <div id="intelligence-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('ministries')">← العودة للوزارات</a>
+            
+            <div class="content-section">
+                <h2>🔒 المخابرات العامة</h2>
+                
+                <div class="profile-card">
+                    <div class="profile-placeholder">🔒</div>
+                    <div class="profile-info">
+                        <h3>مجهول</h3>
+                        <p><strong>المنصب:</strong> رئيس المخابرات العامة</p>
+                        <p><strong>تاريخ التولي:</strong> مجهول</p>
+                    </div>
+                </div>
+
+                <h3>مهام الجهاز</h3>
+                <ul>
+                    <li>لا يوجد معلومات</li>
+                    <li>لا يوجد معلومات</li>
+                    <li>لا يوجد معلومات</li>
+                </ul>
+
+                <h3>العمليات الخاصة</h3>
+                <p>؟؟؟</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARLIAMENT PAGE -->
+    <div id="parliament-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('home')">← العودة للرئيسية</a>
+            
+            <div class="content-section">
+                <h2>⚖️ البرلمان المصري</h2>
+                <p>معلومات عن البرلمان المصري وأعضائه وقراراته</p>
+                
+                <div class="cards-container" style="margin-top: 2rem;">
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h2>رئيس البرلمان</h2>
+                        <a href="#" class="card-link" onclick="showPage('parliament-president')">عرض التفاصيل</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">👥</div>
+                        <h2>أعضاء البرلمان</h2>
+                        <a href="#" class="card-link" onclick="showPage('parliament-members')">عرض الأعضاء</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARLIAMENT PRESIDENT PAGE -->
+    <div id="parliament-president-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('parliament')">← العودة للبرلمان</a>
+            
+            <div class="content-section">
+                <h2>رئيس البرلمان</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/838359891767853126/708827033a7ba6701db9b1dc32c692af.webp?size=1024" alt="اسم العضو">
+                    <div class="profile-info">
+                        <h3>Gaiiar</h3>
+                        <p><strong>المنصب:</strong> رئيس البرلمان المصري</p>
+                        <p><strong>تاريخ التولي:</strong> 7/2/2026</p>
+                        <p><strong>السيرة الذاتية:</strong> من اوائل المواطنين شغل منصب نائب وزير الاقتصاد وله خبرة سياسية عريقة </p>
+                    </div>
+                </div>
+
+                <h3>المهام والصلاحيات</h3>
+                <ul>
+                    <li>ادارة جلسات البرلمان</li>
+                    <li>الاشراف وتقديم المحلاظات للشعب</li>
+                    <li>اعتماد قرارات البرلمان</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARLIAMENT MEMBERS PAGE -->
+    <div id="parliament-members-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('parliament')">← العودة للبرلمان</a>
+            
+            <div class="content-section">
+                <h2>أعضاء البرلمان</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">قائمة أعضاء البرلمان المصري المنتخبين الذين يمثلون الشعب المصري في عالم WarEra</p>
+                
+                <h3 style="color: #f39c12; margin-bottom: 1.5rem;">قائمة الأعضاء</h3>
+                <div class="cards-container">
+                    <!-- Member 1: Eyad -->
+                    <div class="card">
+                        <img src="https://cdn.discordapp.com/avatars/759324073506766889/2f1d54e8f61d20427ef10599b5cb972f.webp?size=1024" alt="Eyad">
+                        <h3 style="color: #e94560; font-size: 1.6rem;">Eyad</h3>
+                        <p><strong>الحزب:</strong> حزب المصريين الأحرار</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري له انجازات كثيرة مثل برنامج شيخ الحارة ودوره البارز في الاقتراحات الهامة التي قدمت للبرلمان كما يعتبر من انشط المواطنين والاعضاء وهو مصمم الموقع ا</p>
+                    </div>
+
+                    <!-- Member 2: ABO AMER -->
+                    <div class="card">
+                        <img src="https://cdn.discordapp.com/avatars/848804088065687623/4a6bc49eef34505963e32197f1ce66f3.webp?size=1024" alt="abo_amer">
+                        <h3 style="color: #e94560; font-size: 1.6rem;">ABO AMER</h3>
+                        <p><strong>الحزب:</strong> حزب النهضة</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري يمثل حزب النهضة وزير التربية والتعليم وله خبرة سياسية</p>
+                    </div>
+
+                    <!-- Additional placeholder members -->
+                    <div class="card">
+                        <img src="https://cdn.discordapp.com/avatars/1450221639529922727/df516813aead623a55e1386a7720f79e.webp?size=1024" alt="Leloush">
+                        <h3 style="color: #e94560; font-size: 1.6rem;">Leloush</h3>
+                        <p><strong>الحزب:</strong>مستقل</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري له خبرة سياسية واعلامية عريقة من خلال اعتباره مذيع لبرنامج شيخ الحارة كما له دور في سياسي بارز داخل البرلمان</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="https://cdn.discordapp.com/avatars/1194333515555278930/cda01bcd4b254245cae634714b20d5fe.webp?size=1024" alt="YOUSEF">
+                        <h3 style="color: #e94560; font-size: 1.6rem;">YOUSEF</h3>
+                        <p><strong>الحزب:</strong>الامة</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري وسياسي صاعد</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h3 style="color: #e94560; font-size: 1.6rem;">[اسم العضو 5]</h3>
+                        <p><strong>الحزب:</strong> [اسم الحزب]</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h3 style="color: #e94560; font-size: 1.6rem;">[اسم العضو 6]</h3>
+                        <p><strong>الحزب:</strong> [اسم الحزب]</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h3 style="color: #e94560; font-size: 1.6rem;">[اسم العضو 7]</h3>
+                        <p><strong>الحزب:</strong> [اسم الحزب]</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h3 style="color: #e94560; font-size: 1.6rem;">[اسم العضو 8]</h3>
+                        <p><strong>الحزب:</strong> [اسم الحزب]</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">👤</div>
+                        <h3 style="color: #e94560; font-size: 1.6rem;">[اسم العضو 9]</h3>
+                        <p><strong>الحزب:</strong> [اسم الحزب]</p>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 1rem;">عضو في البرلمان المصري</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #f39c12; margin: 3rem 0 1.5rem;">آخر القرارات البرلمانية</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">9/2/2026</div>
+                        <div class="timeline-content">
+                            <p>مناقشة جارية لانضمام لتحالف افريقيا</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">التاريخ</div>
+                        <div class="timeline-content">
+                            <p>وصف القرار البرلماني الثاني]</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">[التاريخ]</div>
+                        <div class="timeline-content">
+                            <p>[وصف القرار البرلماني الثالث]</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+     <!-- ============================================ -->
+    <!-- صفحة المحكمة الدستورية - CONSTITUTIONAL COURT -->
+    <!-- ============================================ -->
+    <div id="court-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('home')">← العودة للرئيسية</a>
+            
+            <div class="content-section">
+                <h2>🔱 المحكمة الدستورية</h2>
+                <p>المحكمة الدستورية العليا - أعلى سلطة قضائية في مصر</p>
+                
+                <div class="cards-container" style="margin-top: 2rem;">
+                    <!-- ========================================== -->
+                    <!-- رئيس المحكمة -->
+                    <!-- ========================================== -->
+                    <div class="card">
+                        <div class="card-icon">🔱</div>
+                        <h2>رئيس المحكمة</h2>
+                        <a href="#" class="card-link" onclick="showPage('court-president')">عرض التفاصيل</a>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- نائب رئيس المحكمة -->
+                    <!-- ========================================== -->
+                    <div class="card">
+                        <div class="card-icon">👨‍⚖️</div>
+                        <h2>نائب رئيس المحكمة</h2>
+                        <a href="#" class="card-link" onclick="showPage('court-vice')">عرض التفاصيل</a>
+                    </div>
+                </div>
+
+                <!-- معلومات إضافية عن المحكمة -->
+                <div style="background: rgba(233, 69, 96, 0.1); padding: 2rem; border-radius: 15px; margin-top: 3rem; border-right: 4px solid #e94560;">
+                    <h3 style="color: #f39c12; margin-bottom: 1rem;">📋 عن المحكمة الدستورية</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        المحكمة الدستورية العليا هي أعلى سلطة قضائية في جمهورية مصر، وتختص بالفصل في دستورية القوانين والقرارات، 
+                        وتفسير النصوص التشريعية، والفصل في المنازعات المتعلقة بتنفيذ الأحكام.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- صفحة رئيس المحكمة - COURT PRESIDENT -->
+    <!-- ========================================== -->
+    <!-- 💡 لتعديل معلومات رئيس المحكمة: -->
+    <!-- 1. غيّر النصوص بين [] -->
+    <!-- 2. لإضافة صورة: استبدل <div class="profile-placeholder"> -->
+    <!--    بـ: <img src="رابط-الصورة.jpg" class="profile-image"> -->
+    <!-- ========================================== -->
+    <div id="court-president-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('court')">← العودة للمحكمة الدستورية</a>
+            
+            <div class="content-section">
+                <h2>🔱 رئيس المحكمة الدستورية</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/865420082070814801/d6f0086dc812fcafcfba89139aa970fe.webp?size=1024" class="profile-image" alt="رئيس المحكمة">
+                    <!-- لإضافة صورة: استبدل السطر السابق بـ:
+                    
+                    -->
+                    <div class="profile-info">
+                        <h3>Santa</h3>
+                        <p><strong>المنصب:</strong> رئيس المحكمة الدستورية العليا</p>
+                        <p><strong>تاريخ التعيين:</strong> [ 1/2/2026 ]</p>
+                        <p><strong>السيرة الذاتية:</strong> [ يعتبر سانتا من اهم الاشخاص في مصر واكثرهم خبرة حيث شغل منصب رئيس البرلمان لفترتين متتالتين بلاضافة لكونه احد اهم المساهمين في نهضة البلاد]</p>
+                    </div>
+                </div>
+
+                <h3>المهام والصلاحيات</h3>
+                <ul>
+                    <li>رئاسة جلسات المحكمة الدستورية</li>
+                    <li>الإشراف على أعمال المحكمة</li>
+                    <li>إصدار الأحكام الدستورية</li>
+                    <li>المراقبة على البرلمان والحكومة والفصل في التعديلات الدستورية</li>
+                </ul>
+
+                <h3>أهم الأحكام</h3>
+                <ul>
+                    <li>[أضف حكم قضائي تبرئة المعارض جوست 1]</li>
+                    <li>[ حكم قضائي  2]</li>
+                    <li>[ حكم قضائي  3]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- صفحة نائب رئيس المحكمة - COURT VICE PRESIDENT -->
+    <!-- ========================================== -->
+    <!-- 💡 لتعديل معلومات نائب رئيس المحكمة: -->
+    <!-- اتبع نفس الخطوات السابقة -->
+    <!-- ========================================== -->
+    <div id="court-vice-page" class="page">
+        <div class="page-container">
+            <a href="#" class="back-button" onclick="showPage('court')">← العودة للمحكمة الدستورية</a>
+            
+            <div class="content-section">
+                <h2>👨‍⚖️ نائب رئيس المحكمة الدستورية</h2>
+                
+                <div class="profile-card">
+                    <img src="https://cdn.discordapp.com/avatars/1411699892102889473/af4cd4c82668fc47b82dee851d8b3757.webp?size=1024" class="profile-image" alt="رئيس المحكمة">
+                    <!-- لإضافة صورة: استبدل السطر السابق بـ:
+                    <img src="رابط-الصورة.jpg" class="profile-image" alt="نائب رئيس المحكمة">
+                    -->
+                    <div class="profile-info">
+                        <h3>[ Mahmoud  ]</h3>
+                        <p><strong>المنصب:</strong> نائب رئيس المحكمة الدستورية العليا</p>
+                        <p><strong>تاريخ التعيين:</strong> [2/2/2026]</p>
+                        <p><strong>السيرة الذاتية:</strong> [نائب القاضي العام له ادوار في الحكم وفصل النزاعات ]</p>
+                    </div>
+                </div>
+
+                <h3>المهام والمسؤوليات</h3>
+                <ul>
+                    <li>مساعدة رئيس المحكمة في إدارة الأعمال</li>
+                    <li>الإنابة عن الرئيس في حالة غيابه</li>
+                    <li>المشاركة في إصدار الأحكام الدستورية</li>
+                    <li></li>
+                </ul>
+
+                <h3>الإنجازات القضائية</h3>
+                <ul>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+        
+    <footer>
+        <p>تم التطوير بواسطة eyad | <a href="https://app.warera.io/" target="_blank">زيارة WarEra</a></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">جميع الحقوق محفوظة © 2026</p>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const selectedPage = document.getElementById(pageId + '-page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const navLinksContainer = document.getElementById('navLinks');
+            navLinksContainer.classList.remove('active');
+
+            return false;
+        }
+
+        // Toggle Subsections
+        function toggleSubsections(id) {
+            const subsection = document.getElementById(id);
+            subsection.classList.toggle('active');
+            
+            const button = event.target;
+            if (subsection.classList.contains('active')) {
+                button.textContent = 'إخفاء التفاصيل ▲';
+            } else {
+                button.textContent = 'عرض التفاصيل ▼';
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Search Functionality
+        const searchBar = document.getElementById('searchBar');
+        if (searchBar) {
+            searchBar.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.card');
+                
+                cards.forEach(card => {
+                    const searchData = card.getAttribute('data-search') || '';
+                    const text = (card.textContent + ' ' + searchData).toLowerCase();
+                    
+                    if (text.includes(searchTerm) || searchTerm === '') {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const navLinks = document.getElementById('navLinks');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!nav.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
